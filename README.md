@@ -2,7 +2,7 @@
 
 Find a bracketed scalar root using bisection and an explicit iteration limit.
 
-Category: Mathematics. Experimental educational software; AI assistance was used.
+Category: Mathematics. 
 
 ## Run
 
