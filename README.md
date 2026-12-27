@@ -1,18 +1,27 @@
 # bisection-root
 
-Find a bracketed scalar root using bisection and an explicit iteration limit.
+Find a root of a continuous scalar function by repeatedly halving a sign-changing interval.
 
-Category: Mathematics. 
+## Python API
 
-## Run
+```python
+from bisection_root import solve
+root = solve(function, lower, upper, tol=1e-10, max_iter=200)
+```
 
-`python -m unittest discover -s tests -v`
+The endpoint values must bracket a root (`f(lower) * f(upper) <= 0`). Iteration stops when the function magnitude or half-interval width is within `tol`, or returns the final midpoint after `max_iter` steps.
 
-From the repository root in PowerShell, run:
+```python
+from bisection_root import solve
+root = solve(lambda x: x*x - 2, 1, 2)
+print(root)  # approximately 1.41421356
+```
+
+Bisection requires a continuous function on the interval and converges more slowly than some methods, but preserves the bracket.
+
+## Tests
 
 ```powershell
 $env:PYTHONPATH = "src"
 py -m unittest discover -s tests -v
 ```
-
-Import the project-specific `solve` function from the package named in its source folder. The test file contains the verified reference input and expected result.
